@@ -1,0 +1,325 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sichta Module | Complete User & Admin Guide</title>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'Outfit', sans-serif;
+                background: #f1f5f9;
+                color: #1e293b;
+                margin: 0;
+                padding: 0;
+                line-height: 1.6;
+            }
+            .sidebar {
+                width: 280px;
+                background: #1e3a8a;
+                color: white;
+                position: fixed;
+                height: 100vh;
+                padding: 30px 20px;
+                overflow-y: auto;
+            }
+            .sidebar h3 { font-size: 1.5rem; margin-bottom: 30px; border-bottom: 1px solid #3b82f6; padding-bottom: 10px; }
+            .sidebar a { color: #bfdbfe; text-decoration: none; display: block; margin-bottom: 15px; font-size: 0.95rem; }
+            .sidebar a:hover { color: white; }
+            
+            .main-content { margin-left: 320px; padding: 60px 40px; max-width: 1000px; }
+            
+            header {
+                background: white;
+                padding: 40px;
+                border-radius: 12px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                margin-bottom: 40px;
+            }
+            h1 { margin: 0; font-size: 2.8rem; color: #1e3a8a; }
+            h2 { color: #1e40af; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; margin-top: 60px; }
+            h3 { color: #1e3a8a; margin-top: 30px; }
+            
+            .card {
+                background: white;
+                border-radius: 12px;
+                padding: 40px;
+                margin-bottom: 30px;
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+                border: 1px solid #e2e8f0;
+            }
+            
+            .field-list { list-style: none; padding: 0; }
+            .field-item {
+                padding: 20px;
+                border-bottom: 1px solid #f1f5f9;
+                display: flex;
+                flex-direction: column;
+            }
+            .field-item:last-child { border-bottom: none; }
+            .field-label { font-weight: 700; color: #1e293b; font-size: 1.05rem; }
+            .field-explanation { color: #475569; margin-top: 5px; }
+            
+            img {
+                width: 100%;
+                border-radius: 8px;
+                margin: 30px 0;
+                border: 2px solid #e2e8f0;
+            }
+            
+            .info-box {
+                background: #eff6ff;
+                border-left: 5px solid #3b82f6;
+                padding: 20px;
+                border-radius: 8px;
+                margin: 20px 0;
+            }
+            .warning-box {
+                background: #fff7ed;
+                border-left: 5px solid #f97316;
+                padding: 20px;
+                border-radius: 8px;
+                margin: 20px 0;
+            }
+            
+            .badge {
+                display: inline-block;
+                padding: 4px 12px;
+                border-radius: 4px;
+                font-size: 0.8rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+            }
+            .badge-req { background: #fee2e2; color: #991b1b; }
+            .badge-opt { background: #f1f5f9; color: #475569; }
+        </style>
+    </head>
+    <body>
+        <div class="sidebar">
+            <h3>Sichta Guide</h3>
+            <a href="#intro">Introduction & Access</a>
+            <a href="#employers">1. Employers Management</a>
+            <a href="#employees">2. Employees & Candidates</a>
+            <a href="#jobs">3. Jobs & Recruitment</a>
+            <a href="#applications">4. Application Pipeline</a>
+            <a href="#configs">5. System Configurations</a>
+            <a href="#notifications">6. Notifications & Alerts</a>
+        </div>
+
+        <div class="main-content">
+            <header id="intro">
+                <h1>Sichta Module Documentation</h1>
+                <p>Complete guide to every field, menu, and system rule.</p>
+                <div class="info-box">
+                    <strong>Access Rule:</strong> To see this module, you must be in the <strong>"Sichta Manager"</strong> group in Odoo settings.
+                </div>
+            </header>
+
+            <section id="employers" class="card">
+                <h2>1. Employers (Companies)</h2>
+                <p>This menu is for managing the business profiles of employers who want to hire.</p>
+                <div class="warning-box">
+                    <strong>Approval Process:</strong> When a new company is added, it starts as "To Approve". An Admin must manually review and click <strong>Approve</strong> before they can post jobs.
+                </div>
+                <img src="assets/employer.png" alt="Employers Interface">
+                
+                <h3>General Information Fields</h3>
+                <div class="field-list">
+                    <div class="field-item">
+                        <span class="badge badge-req">Required</span>
+                        <span class="field-label">Company Name</span>
+                        <span class="field-explanation">The official business name. This is displayed on the job board.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Address (Street, City, State, ZIP, Country)</span>
+                        <span class="field-explanation">The physical location of the office. Helps candidates see where the work is located.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Industry</span>
+                        <span class="field-explanation">What type of business this is (e.g., IT, Retail, Healthcare).</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">About Us</span>
+                        <span class="field-explanation">A text area to describe the company's culture, mission, and benefits to attract candidates.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Privacy Policy</span>
+                        <span class="field-explanation">Legal text explaining how the company protects candidate information.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Mobile App T&C / Privacy</span>
+                        <span class="field-explanation">Specific terms and rules shown to users who use the Sichta mobile application.</span>
+                    </div>
+                </div>
+
+                <h3>Mandatory HR Contact Info</h3>
+                <p>The system will NOT save the company unless these three fields are filled:</p>
+                <ul>
+                    <li><strong>Contact Person Name:</strong> The main HR person in charge.</li>
+                    <li><strong>Email:</strong> The company's official recruitment email.</li>
+                    <li><strong>Phone Number:</strong> A direct line for the company.</li>
+                </ul>
+
+                <h3>Branches Tab</h3>
+                <p>Used to list different office locations or sub-companies belonging to the main employer.</p>
+            </section>
+
+            <section id="employees" class="card">
+                <h2>2. Employees (Candidates)</h2>
+                <p>This menu tracks the "Talent Pool" – people who are looking for jobs.</p>
+                <img src="assets/employee.png" alt="Employees Interface">
+                
+                <h3>Main Profile Fields</h3>
+                <div class="field-list">
+                    <div class="field-item">
+                        <span class="field-label">Candidate Name</span>
+                        <span class="field-explanation">The person's full name.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">LinkedIn Profile</span>
+                        <span class="field-explanation">A link to their professional social media for easier background checking.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Evaluation (Stars)</span>
+                        <span class="field-explanation">A 1-to-3 star rating. 3 stars means a "Top Talent" candidate.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Availability</span>
+                        <span class="field-explanation">How soon can they start? (e.g., "Immediately", "After 1 Month").</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Degree</span>
+                        <span class="field-explanation">The highest level of education they finished.</span>
+                    </div>
+                </div>
+
+                <h3>Skills & Certificates Tabs</h3>
+                <ul>
+                    <li><strong>Skills Tab:</strong> Add specific skills (like "Driver's License" or "Management") to match them with job requirements.</li>
+                    <li><strong>Security Certificate Type:</strong> If the job requires a specific clearance, you track it here.</li>
+                    <li><strong>Work Permit (Checkbox):</strong> Check this if the candidate is legally allowed to work in the country.</li>
+                    <li><strong>Workable Areas:</strong> List the cities or regions where this person is willing to work.</li>
+                </ul>
+            </section>
+
+            <section id="jobs" class="card">
+                <h2>3. Jobs (Recruitment Posts)</h2>
+                <p>This is where you create and publish job openings.</p>
+                <div class="info-box">
+                    <strong>Weekly Posting Limits:</strong> By default, companies can post <strong>20 jobs per week</strong>. This can be changed by the admin.
+                </div>
+                <img src="assets/job.png" alt="Jobs Interface">
+                
+                <h3>Recruitment Details</h3>
+                <div class="field-list">
+                    <div class="field-item">
+                        <span class="field-label">Job Position</span>
+                        <span class="field-explanation">The title of the role (e.g., "Cashier", "Sales Lead").</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Job Location Type</span>
+                        <span class="field-explanation">Choose if it is Remote (Work from home) or On-site (In the office).</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Target (New Employees)</span>
+                        <span class="field-explanation">The number of vacancies for this specific position.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Working Hours (Time From / To)</span>
+                        <span class="field-explanation">The shift schedule for the job.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Salary & Currency</span>
+                        <span class="field-explanation">The pay offered for the role.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Is Urgent (Checkbox)</span>
+                        <span class="field-explanation">If checked, the job will be highlighted as a priority on the website.</span>
+                    </div>
+                </div>
+
+                <h3>Application Info Tab</h3>
+                <p>Explains the hiring process to the candidate:</p>
+                <ul>
+                    <li><strong>Time to Answer:</strong> How long the candidate should wait for a reply.</li>
+                    <li><strong>Process Steps:</strong> Describe the interview stages (e.g., "1. Phone Screening, 2. Skill Test").</li>
+                    <li><strong>Days to get an Offer:</strong> How many days from the first interview until a contract is signed.</li>
+                </ul>
+            </section>
+
+            <section id="applications" class="card">
+                <h2>4. Applications (The Pipeline)</h2>
+                <p>Tracks candidates as they move through the hiring process.</p>
+                <img src="assets/application.png" alt="Applications Interface">
+                
+                <h3>Application Stages</h3>
+                <p>The status bar at the top shows where the candidate is:</p>
+                <ul>
+                    <li><strong>New:</strong> They just applied and are waiting for review.</li>
+                    <li><strong>Offer:</strong> The company has sent them a job offer.</li>
+                    <li><strong>Accepted:</strong> The candidate said yes and is now hired.</li>
+                    <li><strong>Refused:</strong> The application was rejected by either the company or the candidate.</li>
+                </ul>
+
+                <h3>Detailed Tracking</h3>
+                <div class="field-list">
+                    <div class="field-item">
+                        <span class="field-label">Expected Salary</span>
+                        <span class="field-explanation">What the candidate wants to earn.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Proposed Salary</span>
+                        <span class="field-explanation">What the company is actually offering.</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Sourcing (Source / Medium)</span>
+                        <span class="field-explanation">Where the candidate found the job (e.g., LinkedIn, Website).</span>
+                    </div>
+                    <div class="field-item">
+                        <span class="field-label">Internal Notes Tab</span>
+                        <span class="field-explanation">Private comments where HR team members can discuss the candidate.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="configs" class="card">
+                <h2>5. Configurations</h2>
+                <p>Used to set up the "Master Data" for the whole Sichta module.</p>
+                <img src="assets/config.png" alt="Configurations Menu">
+                
+                <h3>Important Menus</h3>
+                <ul>
+                    <li><strong>Job Titles & Requirements:</strong> Create standard lists of jobs and skills to reuse.</li>
+                    <li><strong>FAQ & Privacy Policy:</strong> Edit the text that appears on the public website.</li>
+                    <li><strong>Celebrate Category:</strong> Setup specific tags for company celebrations or milestones.</li>
+                </ul>
+            </section>
+
+            <section id="notifications" class="card">
+                <h2>6. Notifications & Alerts</h2>
+                <p>The system automatically sends emails and alerts during these events:</p>
+                
+                <h3>For Companies:</h3>
+                <ul>
+                    <li>When a new person applies for a job.</li>
+                    <li>When a candidate accepts an offer.</li>
+                    <li>When a candidate rejects an offer.</li>
+                </ul>
+                
+                <h3>For Candidates:</h3>
+                <ul>
+                    <li>When a company sends them a job offer.</li>
+                    <li>When their application is accepted.</li>
+                    <li>When their application is rejected.</li>
+                </ul>
+                
+                <div class="info-box">
+                    <strong>Notification History:</strong> You can see a log of every message sent in the "Notification History" menu under Configurations.
+                </div>
+            </section>
+        </div>
+    </body>
+    </html>
+    
